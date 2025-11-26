@@ -6,178 +6,182 @@ import { FiGithub, FiLinkedin, FiMail, FiTwitter } from 'react-icons/fi';
 const socialLinks = [
   {
     name: 'GitHub',
-    url: 'https://github.com/yourusername',
+    url: 'https://github.com/Wayne-dot',
     icon: <FiGithub className="h-5 w-5" />,
   },
   {
     name: 'LinkedIn',
-    url: 'https://linkedin.com/in/yourusername',
+    url: 'https://linkedin.com/in/wayne-ting-4b638a203',
     icon: <FiLinkedin className="h-5 w-5" />,
   },
   {
     name: 'Email',
-    url: 'mailto:your.email@example.com',
+    url: 'mailto:wayneting.wc@gmail.com',
     icon: <FiMail className="h-5 w-5" />,
   },
   {
     name: 'Twitter',
-    url: 'https://twitter.com/yourusername',
+    url: 'https://twitter.com/Wayne76042270',
     icon: <FiTwitter className="h-5 w-5" />,
   },
 ];
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white font-sans text-gray-900 dark:bg-gray-900 dark:text-gray-100">
-      <main className="mx-auto max-w-6xl px-6 py-16 sm:px-12 md:px-16 lg:px-20">
-        {/* Hero Section */}
-        <section className="flex min-h-[80vh] flex-col justify-center">
-          <h1 className="mb-6 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-            Hi, I&apos;m <span className="text-blue-600 dark:text-blue-400">Your Name</span>
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      {/* Hero Section */}
+      <section className="flex min-h-[70vh] flex-col justify-center">
+        <div className="text-center md:text-left">
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
+            Hi, I'm <span className="font-bold">Wayne Ting</span>
           </h1>
-          <h2 className="mb-8 text-2xl font-medium text-gray-600 dark:text-gray-400 sm:text-3xl">
-            Full Stack Developer
+          <h2 className="mt-3 text-2xl font-medium text-slate-600 dark:text-slate-300 sm:text-3xl">
+            Aspiring Electrical Engineer
           </h2>
-          <p className="mb-12 max-w-2xl text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-            I build exceptional digital experiences with modern web technologies.
-            Currently focused on building accessible, human-centered products at{' '}
-            <a
-              href="#"
-              className="font-medium text-blue-600 hover:underline dark:text-blue-400"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Company Name
-            </a>
-            .
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-700 dark:text-slate-300 md:mx-0">
+            I build hardware and software to solve problems.
           </p>
-
-          <div className="flex flex-col space-y-4 sm:flex-row sm:space-x-4 sm:space-y-0">
-            <Link
-              href="/projects"
-              className="rounded-lg bg-blue-600 px-6 py-3 text-center font-medium text-white transition-colors hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600"
-            >
-              View My Work
-            </Link>
-            <Link
-              href="/#contact"
-              className="rounded-lg border-2 border-gray-200 bg-transparent px-6 py-3 text-center font-medium text-gray-800 transition-colors hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
-            >
-              Get In Touch
-            </Link>
+          
+          <div className="mt-8 flex justify-center space-x-4 md:justify-start">
+            {socialLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full p-2 text-gray-700 hover:bg-gray-100 hover:text-black dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
+                aria-label={link.name}
+              >
+                {link.icon}
+              </a>
+            ))}
           </div>
+        </div>
+      </section>
 
-          <div className="mt-16">
-            <div className="mb-4 text-sm font-medium text-gray-500 dark:text-gray-400">
-              CONNECT WITH ME
-            </div>
-            <div className="flex space-x-4">
-              {socialLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-700 transition-colors hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
-                  aria-label={link.name}
+      {/* Portfolio Section */}
+      <section id="portfolio" className="py-16">
+        <div className="mb-8 flex items-center justify-between">
+          <h2 className="text-3xl font-bold">Portfolio</h2>
+          {/* <Link 
+            href="/projects" 
+            className="rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100"
+          >
+            View All Projects
+          </Link> */}
+        </div>
+        <div className="grid gap-6 md:grid-cols-2">
+          {/* LED Matrix Project */}
+          <div className="group relative overflow-hidden rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-slate-800 dark:bg-slate-800">
+            <div className="flex h-full flex-col">
+              <div className="flex-1">
+                <Link href="/projects/led-matrix" className="group-hover:text-black dark:group-hover:text-white transition-colors">
+                  <h3 className="text-xl font-semibold inline-flex items-center">
+                    LED Matrix
+                    <svg className="ml-1 h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </h3>
+                </Link>
+                <p className="mt-2 text-slate-600 dark:text-slate-300">
+                  I designed and assembled a custom LED matrix using decoder and shift-register multiplexing, 
+                  supported by SPICE-validated schematics and a hand-built prototype. I developed AVR firmware in C++ with SPI and I²C communication, 
+                  PWM control, and Bit Angle Modulation for grayscale rendering.
+                </p>
+              </div>
+              <div className="mt-6">
+                <Link 
+                  href="/projects/led-matrix" 
+                  className="inline-flex items-center text-sm font-medium text-black hover:text-gray-800 dark:text-white dark:hover:text-gray-300"
                 >
-                  {link.icon}
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Experience Section */}
-        <section id="experience" className="py-20">
-          <h2 className="mb-12 text-3xl font-bold">Experience</h2>
-          <div className="relative pl-12">
-            {/* Enhanced Timeline line with gradient */}
-            <div className="absolute left-6 top-0 h-full w-0.5 bg-gradient-to-b from-blue-300 via-blue-500 to-blue-300 dark:from-blue-900 dark:via-blue-600 dark:to-blue-900 opacity-70"></div>
-            
-            {/* Experience Items */}
-            <div className="space-y-12">
-              {/* Experience Item 1 */}
-              <div className="relative">
-                {/* Enhanced Timeline dot with pulse animation */}
-                <div className="absolute -left-6 top-1 z-10 flex h-8 w-8 -translate-x-1/2 items-center justify-center group">
-                  <div className="absolute h-6 w-6 rounded-full bg-blue-400/20 dark:bg-blue-900/30 group-hover:animate-ping"></div>
-                  <div className="h-3 w-3 rounded-full border-2 border-white bg-blue-500 shadow-lg ring-2 ring-blue-400/50 dark:border-gray-900 dark:ring-blue-500/50"></div>
-                </div>
-                
-                <div className="w-full rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-gray-800 dark:bg-gray-900">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                    <h3 className="text-xl font-semibold">Senior Software Engineer</h3>
-                    <span className="mt-1 text-sm text-gray-600 dark:text-gray-400 sm:mt-0">2021 - Present</span>
-                  </div>
-                  <p className="mt-1 text-blue-600 dark:text-blue-400">Tech Company Inc.</p>
-                  <p className="mt-4 text-gray-700 dark:text-gray-300">
-                    Leading a team of developers to build scalable web applications using modern technologies.
-                    Spearheaded the migration to microservices architecture, improving system reliability by 40%.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <span className="rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-800 dark:bg-blue-900/50 dark:text-blue-200">React</span>
-                    <span className="rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-800 dark:bg-blue-900/50 dark:text-blue-200">Node.js</span>
-                    <span className="rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-800 dark:bg-blue-900/50 dark:text-blue-200">TypeScript</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Experience Item 2 */}
-              <div className="relative">
-                {/* Enhanced Timeline dot with pulse animation */}
-                <div className="absolute -left-6 top-1 z-10 flex h-8 w-8 -translate-x-1/2 items-center justify-center group">
-                  <div className="absolute h-6 w-6 rounded-full bg-blue-400/20 dark:bg-blue-900/30 group-hover:animate-ping"></div>
-                  <div className="h-3 w-3 rounded-full border-2 border-white bg-blue-500 shadow-lg ring-2 ring-blue-400/50 dark:border-gray-900 dark:ring-blue-500/50"></div>
-                </div>
-                
-                <div className="w-full rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-gray-800 dark:bg-gray-900">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                    <h3 className="text-xl font-semibold">Full Stack Developer</h3>
-                    <span className="mt-1 text-sm text-gray-600 dark:text-gray-400 sm:mt-0">2019 - 2021</span>
-                  </div>
-                  <p className="mt-1 text-blue-600 dark:text-blue-400">Web Solutions Ltd.</p>
-                  <p className="mt-4 text-gray-700 dark:text-gray-300">
-                    Developed and maintained multiple client websites and web applications.
-                    Implemented responsive designs and optimized frontend performance.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <span className="rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-800 dark:bg-blue-900/50 dark:text-blue-200">JavaScript</span>
-                    <span className="rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-800 dark:bg-blue-900/50 dark:text-blue-200">Vue.js</span>
-                    <span className="rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-800 dark:bg-blue-900/50 dark:text-blue-200">MongoDB</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Experience Item 3 */}
-              <div className="relative">
-                {/* Enhanced Timeline dot with pulse animation */}
-                <div className="absolute -left-6 top-1 z-10 flex h-8 w-8 -translate-x-1/2 items-center justify-center group">
-                  <div className="absolute h-6 w-6 rounded-full bg-blue-400/20 dark:bg-blue-900/30 group-hover:animate-ping"></div>
-                  <div className="h-3 w-3 rounded-full border-2 border-white bg-blue-500 shadow-lg ring-2 ring-blue-400/50 dark:border-gray-900 dark:ring-blue-500/50"></div>
-                </div>
-                
-                <div className="w-full rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-gray-800 dark:bg-gray-900">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                    <h3 className="text-xl font-semibold">Frontend Developer</h3>
-                    <span className="mt-1 text-sm text-gray-600 dark:text-gray-400 sm:mt-0">2017 - 2019</span>
-                  </div>
-                  <p className="mt-1 text-blue-600 dark:text-blue-400">Digital Creations</p>
-                  <p className="mt-4 text-gray-700 dark:text-gray-300">
-                    Built responsive user interfaces and implemented interactive features.
-                    Collaborated with designers to create pixel-perfect implementations.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <span className="rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-800 dark:bg-blue-900/50 dark:text-blue-200">HTML/CSS</span>
-                    <span className="rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-800 dark:bg-blue-900/50 dark:text-blue-200">JavaScript</span>
-                    <span className="rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-800 dark:bg-blue-900/50 dark:text-blue-200">jQuery</span>
-                  </div>
-                </div>
+                  View Project
+                  <svg className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </Link>
               </div>
             </div>
           </div>
-        </section>
-      </main>
+
+          {/* Self-balancing Robot Project */}
+          <div className="group relative overflow-hidden rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-slate-800 dark:bg-slate-800">
+            <div className="flex h-full flex-col">
+              <div className="flex-1">
+                <Link href="/projects/self-balancing-robot" className="group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                  <h3 className="text-xl font-semibold inline-flex items-center">
+                    Self-balancing Robot
+                    <svg className="ml-1 h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </h3>
+                </Link>
+                <p className="mt-2 text-slate-600 dark:text-slate-300">
+                  I designed schematics, PCB layouts, and 3D models aligned with JLCPCB assembly guidelines, creating a custom board and mechanical integration that supports the robot's structure and enclosure. I implemented I²C sensor interfaces and a PID controller on an ESP32.
+                </p>
+              </div>
+              <div className="mt-6">
+                <Link 
+                  href="/projects/self-balancing-robot" 
+                  className="inline-flex items-center text-sm font-medium text-black hover:text-gray-800 dark:text-white dark:hover:text-gray-300"
+                >
+                  View Project
+                  <svg className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Resume Section */}
+      <section id="resume" className="py-16">
+        <h2 className="mb-8 text-3xl font-bold">Resume</h2>
+        <div className="rounded-lg border border-amber-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-800">
+          <h3 className="text-xl font-semibold">Experience</h3>
+          <div className="mt-4 space-y-6">
+            <div>
+              <h4 className="font-medium">IT technician</h4>
+              <p className="text-slate-600 dark:text-slate-300">Stony Brook University - Division of Information Technology • 2025 - Present</p>
+              <p className="mt-1 text-slate-600 dark:text-slate-300">I provided technical support to students and staff by resolving networking issues, maintaining printers, and assisting users at the tech station. 
+                I handled software troubleshooting, password resets, hardware diagnostics, and secure drive disposal, while also managing the ticketing system, updating cases, reimaging devices, 
+                and delivering timely remote support.</p>
+            </div>
+          </div>
+          
+          <h3 className="mt-8 text-xl font-semibold">Education</h3>
+          <div className="mt-4">
+            <h4 className="font-medium">Degree in Electrical Engineering</h4>
+            <p className="text-slate-600 dark:text-slate-300">Stony Brook University • 2023 - 2027</p>
+          </div>
+          
+          <a
+            href="/resume.pdf"
+            download
+            className="mt-6 inline-flex items-center rounded-md bg-amber-600 px-4 py-2 text-sm font-medium text-white hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 dark:bg-amber-700 dark:hover:bg-amber-600"
+          >
+            Download Resume
+          </a>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-16">
+        <h2 className="mb-8 text-3xl font-bold">Get In Touch</h2>
+        <div className="rounded-lg border border-amber-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-800">
+          <p className="mb-6 text-slate-600 dark:text-slate-300">
+            I&apos;m always open to discussing new projects, creative ideas, or opportunities to be part of your visions.
+          </p>
+          <a
+            href="mailto:wayneting.wc@gmail.com"
+            className="inline-flex items-center rounded-md bg-amber-600 px-4 py-2 text-sm font-medium text-white hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 dark:bg-amber-700 dark:hover:bg-amber-600"
+          >
+            <FiMail className="mr-2 h-4 w-4" />
+            Send me an email
+          </a>
+        </div>
+      </section>
     </div>
   );
 }

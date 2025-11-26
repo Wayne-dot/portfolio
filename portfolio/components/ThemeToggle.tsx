@@ -23,7 +23,7 @@ export default function ThemeToggle({ isDark, toggleTheme }: ThemeToggleProps) {
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
     >
       {isDark ? (
-        <FiSun className="h-6 w-6 text-yellow-400" />
+        <FiSun className="h-6 w-6 text-blue-400" />
       ) : (
         <FiMoon className="h-6 w-6 text-gray-700" />
       )}
