@@ -3,7 +3,7 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import ThemeProvider from '@/components/ThemeProvider';
 import Link from 'next/link';
-import { FiGithub, FiLinkedin, FiMail, FiFileText, FiBriefcase, FiUser } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiMail, FiBriefcase, FiUser, FiBookOpen } from 'react-icons/fi';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -43,7 +43,8 @@ export const metadata: Metadata = {
 const navigation = [
   { name: 'Home', href: '#', icon: <FiUser className="h-5 w-5" /> },
   { name: 'Portfolio', href: '#portfolio', icon: <FiBriefcase className="h-5 w-5" /> },
-  { name: 'Resume', href: '#resume', icon: <FiFileText className="h-5 w-5" /> },
+  { name: 'Experience', href: '#experience', icon: <FiBriefcase className="h-5 w-5" /> },
+  { name: 'Education', href: '#education', icon: <FiBookOpen className="h-5 w-5" /> },
   { name: 'Contact', href: '#contact', icon: <FiMail className="h-5 w-5" /> },
 ];
 
