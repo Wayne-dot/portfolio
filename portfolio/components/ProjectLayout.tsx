@@ -10,26 +10,28 @@ type ProjectLayoutProps = {
 
 export default function ProjectLayout({ title, children, visualContent }: ProjectLayoutProps) {
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-900">
+    <div className="min-h-screen">
       <div className="container mx-auto px-4 py-12">
-        <Link 
-          href="/" 
-          className="mb-8 inline-flex items-center text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
+        <Link
+          href="/"
+          className="mb-8 inline-flex items-center rounded-md border-2 border-stone-900 bg-white px-4 py-2 text-sm font-medium text-stone-900 transition-colors hover:bg-stone-900 hover:text-white dark:border-stone-50 dark:bg-stone-950 dark:text-stone-50 dark:hover:bg-stone-50 dark:hover:text-stone-900"
         >
           <FiArrowLeft className="mr-2 h-4 w-4" />
           Back to Home
         </Link>
-        
-        <h1 className="mb-12 text-4xl font-bold tracking-tight">{title}</h1>
-        
+
+        <h1 className="mb-12 text-4xl font-bold tracking-tight text-stone-900 dark:text-stone-50 md:text-5xl">
+          {title}
+        </h1>
+
         <div className="grid gap-12 lg:grid-cols-2">
           {/* Left Column - Text Content */}
           <div className="space-y-8">
             {children}
           </div>
-          
+
           {/* Right Column - Visual Content */}
-          <div className="sticky top-8 h-fit">
+          <div className="sticky top-24 h-fit">
             {visualContent}
           </div>
         </div>
@@ -41,21 +43,13 @@ export default function ProjectLayout({ title, children, visualContent }: Projec
 type SectionProps = {
   title: string;
   children: ReactNode;
-  color?: 'green' | 'red' | 'blue' | 'gray';
 };
 
-export function Section({ title, children, color = 'blue' }: SectionProps) {
-  const colorMap = {
-    green: 'bg-green-100 dark:bg-green-900/30 border-green-200 dark:border-green-800',
-    red: 'bg-red-100 dark:bg-red-900/30 border-red-200 dark:border-red-800',
-    blue: 'bg-blue-100 dark:bg-blue-900/30 border-blue-200 dark:border-blue-800',
-    gray: 'bg-gray-100 dark:bg-gray-900/30 border-gray-200 dark:border-gray-800',
-  };
-
+export function Section({ title, children }: SectionProps) {
   return (
-    <div className={`rounded-lg border p-6 ${colorMap[color]}`}>
-      <h2 className="mb-4 text-xl font-semibold">{title}</h2>
-      <div className="space-y-4">
+    <div className="rounded-md border-2 border-stone-900 bg-white p-6 dark:border-stone-50 dark:bg-stone-950">
+      <h2 className="mb-4 text-xl font-semibold text-stone-900 dark:text-stone-50">{title}</h2>
+      <div className="space-y-4 text-stone-700 dark:text-stone-300">
         {children}
       </div>
     </div>

@@ -13,30 +13,12 @@ export default function ThemeProvider({
 
   // Set initial theme after mount
   useEffect(() => {
-    // This runs only on the client side
     if (typeof window !== 'undefined') {
       const savedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      
-      // Set initial theme state
-      const initialIsDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+      const initialIsDark = savedTheme === 'dark';
       document.documentElement.classList.toggle('dark', initialIsDark);
       setIsDark(initialIsDark);
-      
       setMounted(true);
-      
-      // Watch for system theme changes
-      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-      const handleChange = (e: MediaQueryListEvent) => {
-        if (!localStorage.getItem('theme')) {
-          const isDarkMode = e.matches;
-          document.documentElement.classList.toggle('dark', isDarkMode);
-          setIsDark(isDarkMode);
-        }
-      };
-      
-      mediaQuery.addEventListener('change', handleChange);
-      return () => mediaQuery.removeEventListener('change', handleChange);
     }
   }, []);
 
@@ -59,7 +41,7 @@ export default function ThemeProvider({
   // Don't render the UI until we know the theme to prevent hydration mismatch
   if (!mounted) {
     return (
-      <div className="min-h-screen bg-white dark:bg-gray-900">
+      <div className="min-h-screen bg-white">
         {children}
       </div>
     );

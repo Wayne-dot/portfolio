@@ -19,14 +19,10 @@ export default function ThemeToggle({ isDark, toggleTheme }: ThemeToggleProps) {
   return (
     <button
       onClick={toggleTheme}
-      className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-lg transition-all duration-300 hover:scale-110 dark:bg-gray-800"
+      className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full border-2 border-stone-900 bg-white text-stone-900 transition-colors hover:bg-stone-900 hover:text-white dark:border-stone-50 dark:bg-stone-950 dark:text-stone-50 dark:hover:bg-stone-50 dark:hover:text-stone-900"
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
     >
-      {isDark ? (
-        <FiSun className="h-6 w-6 text-blue-400" />
-      ) : (
-        <FiMoon className="h-6 w-6 text-gray-700" />
-      )}
+      {isDark ? <FiSun className="h-5 w-5" /> : <FiMoon className="h-5 w-5" />}
     </button>
   );
 }
