@@ -45,7 +45,7 @@ export default function Home() {
           </h1>
 
           <p className="mx-auto mb-8 max-w-2xl text-xl leading-relaxed text-stone-700 dark:text-stone-300 md:mx-0 md:text-2xl">
-            Electrical Engineer specializing in hardware design and embedded systems development.
+            Electrical Engineer specializing in hardware design, analog circuit design, and embedded systems development.
           </p>
 
           <div className="flex flex-col items-center gap-4 sm:flex-row md:items-start">
@@ -82,7 +82,7 @@ export default function Home() {
             Featured Projects
           </h2>
           <p className="text-lg text-stone-700 dark:text-stone-300">
-            A showcase of my recent work in hardware and embedded systems
+            A showcase of my recent work in hardware, analog circuits, and embedded systems
           </p>
         </div>
 
@@ -116,6 +116,42 @@ export default function Home() {
             </h3>
             <p className="mb-6 flex-1 leading-relaxed text-stone-700 dark:text-stone-300">
               I designed schematics, PCB layouts, and 3D models aligned with JLCPCB assembly guidelines, creating a custom board and mechanical integration that supports the robot&apos;s structure and enclosure. I implemented I²C sensor interfaces and a PID controller on an ESP32.
+            </p>
+            <span className="flex items-center gap-2 text-sm font-semibold text-stone-900 dark:text-stone-50">
+              View Project
+              <FiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </span>
+          </Link>
+
+          {/* Folded Cascode Op-Amp Project */}
+          <Link
+            href="/projects/folded-cascode-opamp"
+            className="group flex flex-col rounded-md border-2 border-stone-900 bg-white p-8 transition-colors hover:bg-stone-50 dark:border-stone-50 dark:bg-stone-950 dark:hover:bg-stone-900"
+          >
+            <h3 className="mb-3 text-2xl font-bold text-stone-900 dark:text-stone-50">
+              Folded Cascode Op-Amp
+            </h3>
+            <p className="mb-6 flex-1 leading-relaxed text-stone-700 dark:text-stone-300">
+              I designed a unity-gain-stable folded cascode operational amplifier, hand-sizing all 16 MOSFETs using gm/Id methodology.
+              Simulated in PSpice, it achieves 76 dB DC gain, 27.9 MHz GBW, and 61° phase margin with no compensation network.
+            </p>
+            <span className="flex items-center gap-2 text-sm font-semibold text-stone-900 dark:text-stone-50">
+              View Project
+              <FiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </span>
+          </Link>
+
+          {/* Image Captioning Project */}
+          <Link
+            href="/projects/image-captioning"
+            className="group flex flex-col rounded-md border-2 border-stone-900 bg-white p-8 transition-colors hover:bg-stone-50 dark:border-stone-50 dark:bg-stone-950 dark:hover:bg-stone-900"
+          >
+            <h3 className="mb-3 text-2xl font-bold text-stone-900 dark:text-stone-50">
+              Image Captioning
+            </h3>
+            <p className="mb-6 flex-1 leading-relaxed text-stone-700 dark:text-stone-300">
+              I built a deep learning model that writes natural-language captions for photos, pairing a frozen MobileNetV2 encoder with an LSTM decoder trained on Flickr8k.
+              Beam search decoding reached a BLEU-4 of 0.188, and a Flask app lets users upload an image and get a caption back.
             </p>
             <span className="flex items-center gap-2 text-sm font-semibold text-stone-900 dark:text-stone-50">
               View Project
